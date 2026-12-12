@@ -1,16 +1,30 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Portofolio</title>
-    <link rel="icon" type="image/x-icon" href="img/thumbs/favicon.ico">
+    <link rel="icon" type="image/png" href="img/thumbs/logo.png">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
     <link rel="stylesheet" href="css/bootstrap.css">
       <link rel="stylesheet" href="gaya.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="anim.css">
   </head>
-  <body>
+  <body class="loading">
+    <!-- Loading screen -->
+    <div id="loader">
+      <div class="loader-name"><span>F</span><span>a</span><span>q</span><span>i</span><span>h</span><span>.</span></div>
+      <div class="loader-bar"><div></div></div>
+      <div class="loader-msg"><span>Working on it...</span></div>
+      <div class="loader-pct">0%</div>
+    </div>
+    <div class="loader-curtain"></div>
+    <div id="scroll-progress"></div>
+    <div class="cursor-dot"></div>
     <!-- Navbar -->
     <nav class="navbar navbar-expand-lg navbar-dark bg-success shadow-lg fixed-top">
   <div class="container">
@@ -50,17 +64,17 @@
 <!-- NAVBAR -->
 <!-- About -->
 <section id="About">
-<div class="container about mt-5 card shadow-lg p-3 mb-5 bg-body rounded">
+<div class="container about about-big mt-5 card shadow-lg p-4 p-md-5 mb-5 bg-body rounded">
 <div class="row mb-3">
   <div class="col"><h1 class="text-center">About</h1></div>
 </div>
 <div class="container mt-3">
   <div class="row">
-    <div class="col-md-6">
+    <div class="col-12 about-text">
      <h5 class="text-left">Faqih Ibrahim adalah seorang siswa dari SMK Informatika Fithrah Insani Bandung, yang memiliki ketertarikan dalam game membuatnya mengambil jurusan PPLG (Pengembangan Perangkat Lunak & Gim). Lahir di Bekasi pada tanggal 29 Desember 2007.</h5>
     </div>
-    <div class="col-md-6">
-      <h5 class="text-end">Faqih juga memiliki ketertarikan dalam membuat konten tentang game, semua kontennya dibuat olehnya sendiri seperti Recording, Editing, dan desain Thumbnail. Selain membuat konten, Faqih juga melakukan design grafis dan menggambar hanya sekedar hobi</h5>
+    <div class="col-12 about-text">
+      <h5 class="text-start">Faqih juga memiliki ketertarikan dalam membuat konten tentang game, semua kontennya dibuat olehnya sendiri seperti Recording, Editing, dan desain Thumbnail. Selain membuat konten, Faqih juga melakukan design grafis dan menggambar hanya sekedar hobi</h5>
     </div>
   </div>
 
@@ -221,6 +235,7 @@
       </div>
       <div class="modal-body text-center">
         <img id="modalImage" src="" class="img-fluid rounded mb-3" alt="Project Image" style="max-height: 450px; object-fit: contain;"/>
+        <p class="zoom-hint"><i class="bi bi-arrows-fullscreen"></i> Klik gambar untuk layar penuh</p>
         <p id="modalDesc" class="fs-6"></p>
       </div>
     </div>
@@ -239,29 +254,24 @@
 
       <div class="col-12 col-md-5">
         <h5 class="text-white fw-bold mb-3">Hubungi Saya Di</h5>
-        <ul class="list-unstyled">
-          <li class="mb-3">
-            <a href="mailto:faqihibra100@gmail.com?subject=Halo&body=Hai%20Faqih" target="_blank" rel="noopener noreferrer" class="footer-link">
-              <i class="bi bi-envelope-fill me-2"></i> faqihibra100@gmail.com
-            </a>
-          </li>
-           <li class="mb-3">
-            <a href="https://wa.me/6285880413034?text=Halo%20Faqih%2C%20saya%20dari%20website%20portofolio%20ingin%20bertanya" target="_blank" rel="noopener noreferrer" class="footer-link">
-              <i class="bi bi-whatsapp me-2"></i> +62 858-8041-3034
-            </a>
-          </li> 
-          <li class="mb-3">
-            <a href="https://www.tiktok.com/@justqih81?is_from_webapp=1&sender_device=pc" target="_blank" rel="noopener noreferrer" class="footer-link">
-              <i class="bi bi-tiktok me-2"></i> @justqih81
-            </a>
-          </li>
-          <li class="mb-3">
-            <a href="https://www.youtube.com/@Justqih81" target="_blank" rel="noopener noreferrer" class="footer-link">
-              <i class="bi bi-youtube me-2"></i> Justqih81
-            </a>
-          </li>
-          
-        </ul>
+        <div class="contact-grid">
+          <a href="mailto:faqihibra100@gmail.com?subject=Halo&body=Hai%20Faqih" target="_blank" rel="noopener noreferrer" class="contact-card c-mail">
+            <span class="c-icon"><i class="bi bi-envelope-fill"></i></span>
+            <span class="c-text"><small>Email</small>faqihibra100@gmail.com</span>
+          </a>
+          <a href="https://wa.me/6285880413034?text=Halo%20Faqih%2C%20saya%20dari%20website%20portofolio%20ingin%20bertanya" target="_blank" rel="noopener noreferrer" class="contact-card c-wa">
+            <span class="c-icon"><i class="bi bi-whatsapp"></i></span>
+            <span class="c-text"><small>WhatsApp</small>+62 858-8041-3034</span>
+          </a>
+          <a href="https://www.tiktok.com/@justqih81?is_from_webapp=1&sender_device=pc" target="_blank" rel="noopener noreferrer" class="contact-card c-tt">
+            <span class="c-icon"><i class="bi bi-tiktok"></i></span>
+            <span class="c-text"><small>TikTok</small>@justqih81</span>
+          </a>
+          <a href="https://www.youtube.com/@Justqih81" target="_blank" rel="noopener noreferrer" class="contact-card c-yt">
+            <span class="c-icon"><i class="bi bi-youtube"></i></span>
+            <span class="c-text"><small>YouTube</small>Justqih81</span>
+          </a>
+        </div>
       </div>
 
     </div>
@@ -277,5 +287,19 @@
  <!-- footer -->
   <script src="Prabowo.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+<div id="lightbox">
+  <img id="lbImg" src="" alt="">
+  <div class="lb-tools">
+    <button data-z="out" title="Zoom out"><i class="bi bi-zoom-out"></i></button>
+    <span id="lbPct">100%</span>
+    <button data-z="in" title="Zoom in"><i class="bi bi-zoom-in"></i></button>
+    <button data-z="reset" title="Reset"><i class="bi bi-arrow-counterclockwise"></i></button>
+    <button data-z="close" title="Tutup"><i class="bi bi-x-lg"></i></button>
+  </div>
+</div>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+    <script src="anim.js"></script>
   </body>
 </html>
+
