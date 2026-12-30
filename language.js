@@ -29,6 +29,10 @@
   bind(skills[2], 'Desain Grafis', 'Graphic Design');
   bind(skills[3], 'Penyuntingan Video', 'Video Editing');
   bind(one('#Project h2'), 'Portofolio', 'Portfolio');
+  if (one('.coin-project')) {
+    bind(one('.coin-project p'), null, 'Flip a virtual coin and see how many times the same side lands face up in a row.');
+    bind(one('.coin-project a span'), null, 'Try it now');
+  }
   const projects = [
     ['Menggambar', 'Drawing', 'Drawing helps me develop the creativity I use in my tech projects. Here is one of my drawings.'],
     ['Kode Portofolio', 'Portfolio Code', 'This screenshot shows the code behind my portfolio. I built it with Bootstrap 5, help from AI, and a lot of hard work.', 'This is the code behind my portfolio. I built it with Bootstrap 5 and help from AI, guided by my faith and a desire to learn.'],
