@@ -78,9 +78,16 @@
   }
   let initial = 'id';
   try { if (localStorage.getItem(key) === 'en') initial = 'en'; } catch {}
-  apply(initial);
+  const linkedLanguage = new URLSearchParams(location.search).get('lang');
+  const hasLanguage = linkedLanguage === 'id' || linkedLanguage === 'en';
+  apply(hasLanguage ? linkedLanguage : initial);
   buttons.forEach(button => button.addEventListener('click', () => {
     apply(button.lang);
+    if (hasLanguage) {
+      const url = new URL(location.href);
+      url.searchParams.set('lang', button.lang);
+      history.replaceState(history.state, '', url);
+    }
     try { localStorage.setItem(key, button.lang); } catch {}
   }));
 })();
