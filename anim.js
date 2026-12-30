@@ -1,7 +1,7 @@
 ﻿gsap.registerPlugin(ScrollTrigger);
 
 /* ---------- 1. Loading screen ---------- */
-const messages = ["Working on it...", "Be patient...", "Almost there...", "Don't quit bro", "Loading pixels...", "Brewing coffee...", "Hold on tight..."];
+const messages = document.documentElement.lang === "id" ? ["Sedang memuat...", "Sebentar, ya...", "Hampir selesai...", "Menyiapkan karya...", "Menyusun piksel..."] : ["Working on it...", "Be patient...", "Almost there...", "Don't quit bro", "Loading pixels...", "Brewing coffee...", "Hold on tight..."];
 const msgEl = document.querySelector("#loader .loader-msg span");
 const pctEl = document.querySelector("#loader .loader-pct");
 const barEl = document.querySelector("#loader .loader-bar div");
@@ -36,7 +36,7 @@ function waitForLoad() {
 }
 function hideLoader() {
   clearInterval(msgTimer);
-  msgEl.textContent = "Welcome!";
+  msgEl.textContent = document.documentElement.lang === "id" ? "Selamat datang!" : "Welcome!";
   gsap.timeline({ onComplete: () => { document.body.classList.remove("loading"); document.getElementById("loader").remove(); ScrollTrigger.refresh(); } })
     .to("#loader .loader-name span", { yPercent: -110, stagger: .03, duration: .5, ease: "power3.in" }, .3)
     .to(".loader-curtain", { y: "0%", duration: .6, ease: "power3.inOut" }, .4)
@@ -68,10 +68,14 @@ function introAnimation() {
 function typeRoles() {
   const lead = document.querySelector("#Home .lead");
   const full = lead.textContent.trim();
+  const initialLanguage = document.documentElement.lang;
   lead.textContent = "";
   const obj = { n: 0 };
-  gsap.to(obj, { n: full.length, duration: full.length * .035, ease: "none",
-    onUpdate: () => (lead.textContent = full.slice(0, Math.round(obj.n))) });
+  const typing = gsap.to(obj, { n: full.length, duration: full.length * .035, ease: "none",
+    onUpdate: () => {
+      if (document.documentElement.lang !== initialLanguage) return typing.kill();
+      lead.textContent = full.slice(0, Math.round(obj.n));
+    } });
 }
 
 /* ---------- 3. Parallax hero ---------- */
