@@ -30,6 +30,12 @@
   bind(skills[3], 'Penyuntingan Video', 'Video Editing');
   bind(one('#Project h2'), 'Portofolio', 'Portfolio');
   if (one('.coin-project')) {
+    const game = one('.coin-project a');
+    const gameURL = new URL(game.href);
+    translations.push(lang => {
+      gameURL.searchParams.set('lang', lang);
+      game.href = gameURL.href;
+    });
     bind(one('.coin-project p'), null, 'Flip a virtual coin and see how many times the same side lands face up in a row.');
     bind(one('.coin-project a span'), null, 'Try it now');
   }
