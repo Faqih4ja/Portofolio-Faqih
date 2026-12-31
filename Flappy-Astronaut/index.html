@@ -67,7 +67,7 @@ function fail(e){console.error(e);loadBox.innerHTML='<span>Game gagal dimuat. Gu
 <script src="Build/WebGame.loader.js" onerror="fail(event)"></script>
 <script>
 createUnityInstance(game,{
- dataUrl:'Build/WebGame.data.unityweb',frameworkUrl:'Build/WebGame.framework.js.unityweb',codeUrl:'Build/WebGame.wasm.unityweb',
+ dataUrl:'Build/WebGame.data.unityweb?v=2',frameworkUrl:'Build/WebGame.framework.js.unityweb',codeUrl:'Build/WebGame.wasm.unityweb',
  streamingAssetsUrl:'StreamingAssets',companyName:'DefaultCompany',productName:'Flappy astronaut',productVersion:'1.0',
  matchWebGLToCanvasSize:false,devicePixelRatio:1
 },p=>loadBox.querySelector('progress').value=p).then(()=>{loadBox.hidden=true;game.focus()}).catch(fail);
