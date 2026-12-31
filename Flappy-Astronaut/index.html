@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="id">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#090d22">
+<link rel="icon" href="pilot.png">
+<title>Flappy Astronaut • Faqih</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% 60%,#253767,transparent 68%),#090d22;color:#f7f8ff;font:15px monospace;min-height:100vh;min-height:100dvh;display:grid;place-items:center;overflow:hidden}
+#stars{position:fixed;inset:0;pointer-events:none}
+main{position:relative;text-align:center;width:min(100vw,calc((100dvh - 112px)*.5625),495px)}
+header,footer{display:flex;align-items:center;justify-content:space-between}
+header{height:58px}
+a,button{color:#cedaff;background:none;text-decoration:none;border:0;padding:0;display:grid;place-items:center;cursor:pointer;width:42px;height:42px}
+a:hover,button:hover{color:#ffdf63}
+svg{width:22px;height:22px;stroke:currentColor;stroke-width:2;fill:none}
+h1{margin:0;text-transform:uppercase;font:bold clamp(14px,4.6vw,21px) monospace;letter-spacing:-.6px;text-shadow:0 3px #434f85}
+h1 span{color:#ffde60}
+section{position:relative;background:#192951;box-shadow:0 0 0 2px #576498,0 0 0 6px #111936,0 16px 60px #04071f99;aspect-ratio:9/16}
+#unity-canvas{width:100%;height:100%;display:block;outline:none;touch-action:none;image-rendering:pixelated}
+#loading{position:absolute;inset:0;display:grid;align-content:center;justify-items:center;gap:12px;background:#172751}
+#loading[hidden]{display:none}
+.pilot{width:96px;height:96px;image-rendering:pixelated;background:url(pilot.png) 0 0/288px 192px;animation:jet .4s steps(3) infinite}
+@keyframes jet{to{background-position-x:-288px}}
+progress{width:56%;height:8px;accent-color:#ffde60}
+footer{height:54px;justify-content:center;color:#c6d2f6;font-size:clamp(9px,3.3vw,13px)}
+main:fullscreen{display:grid;place-content:center;background:#090d22;width:100%;height:100%}
+main:fullscreen section{width:min(100vw,56.25dvh)}
+main:fullscreen footer,main:fullscreen h1,main:fullscreen a{display:none}main:fullscreen header{display:block;position:absolute;bottom:0;right:0;z-index:2}
+main:fullscreen button{display:grid;background:#11193699;border-radius:50%;position:absolute;bottom:2px;right:0;z-index:1}
+@media(max-height:550px){main{width:min(100vw,56.25dvh)}header,footer{display:none}}
+#intro{pointer-events:none;position:absolute;left:50%;top:34%;transform:translate(-50%,-50%) scale(1.5)}
+</style>
+<canvas id="stars" aria-hidden="true"></canvas>
+<main>
+<header><a href="../" aria-label="Kembali ke portofolio" title="Portofolio"><svg viewBox="0 0 24 24"><path d="M11 4l-8 8 8 8M3 12h18"/></svg></a>
+<h1>Flappy <span>Astronaut</span></h1>
+<button id="full" aria-label="Layar penuh" title="Layar penuh"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button></header>
+<section>
+<canvas id="unity-canvas" width="360" height="640" tabindex="0" aria-label="Flappy Astronaut"></canvas>
+<div id="intro" class="pilot" aria-hidden="true"></div>
+<div id="loading" role="status"><i class="pilot"></i><progress max="1" value="0"></progress><span>Memuat game…</span></div>
+</section>
+<footer>Ketuk, klik, atau tekan spasi untuk terbang</footer>
+</main>
+<script>
+const sky=document.querySelector('#stars'),ctx=sky.getContext('2d');
+function paint(){
+ sky.width=innerWidth;sky.height=innerHeight;
+ let seed=30;const rand=()=>((seed=seed*16807%2147483647)/2147483647);
+ for(let i=0;i<sky.width*sky.height/4200;i++){
+ const x=rand()*sky.width|0,y=rand()*sky.height|0,r=rand()<.8?1:2;
+ ctx.fillStyle=rand()<.09?'#fee08b':'#b8c9ff';ctx.globalAlpha=.25+.7*rand();ctx.fillRect(x,y,r,r);
+ if(i%23===0){ctx.fillRect(x-3,y,7,1);ctx.fillRect(x,y-3,1,7)}
+ }}
+paint();addEventListener('resize',paint);
+const stage=document.querySelector('main'),game=document.querySelector('#unity-canvas'),loadBox=document.querySelector('#loading'),full=document.querySelector('#full');
+if(!document.fullscreenEnabled)full.style.visibility='hidden';
+full.onclick=async()=>{if(document.fullscreenElement)await document.exitFullscreen();else await stage.requestFullscreen();game.focus()};
+game.addEventListener('pointerup',e=>{
+ const r=game.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+ if(x>.33 && x<.67 && y>.5 && y<.62)document.querySelector('#intro')?.remove();
+});
+function fail(e){console.error(e);loadBox.innerHTML='<span>Game gagal dimuat. Gunakan browser dengan WebGL 2.</span><a href="./">Coba&nbsp;lagi</a>'}
+</script>
+<script src="Build/WebGame.loader.js" onerror="fail(event)"></script>
+<script>
+createUnityInstance(game,{
+ dataUrl:'Build/WebGame.data.unityweb',frameworkUrl:'Build/WebGame.framework.js.unityweb',codeUrl:'Build/WebGame.wasm.unityweb',
+ streamingAssetsUrl:'StreamingAssets',companyName:'DefaultCompany',productName:'Flappy astronaut',productVersion:'1.0',
+ matchWebGLToCanvasSize:false,devicePixelRatio:1
+},p=>loadBox.querySelector('progress').value=p).then(()=>{loadBox.hidden=true;game.focus()}).catch(fail);
+</script>
+</html>
