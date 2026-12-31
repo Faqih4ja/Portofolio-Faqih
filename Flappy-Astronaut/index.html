@@ -34,7 +34,7 @@ main:fullscreen button{display:grid;background:#11193699;border-radius:50%;posit
 </style>
 <canvas id="stars" aria-hidden="true"></canvas>
 <main>
-<header><a href="../" aria-label="Kembali ke portofolio" title="Portofolio"><svg viewBox="0 0 24 24"><path d="M11 4l-8 8 8 8M3 12h18"/></svg></a>
+<header><a href="../#Project" aria-label="Kembali ke portofolio" title="Portofolio"><svg viewBox="0 0 24 24"><path d="M11 4l-8 8 8 8M3 12h18"/></svg></a>
 <h1>Flappy <span>Astronaut</span></h1>
 <button id="full" aria-label="Layar penuh" title="Layar penuh"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button></header>
 <section>
@@ -56,13 +56,25 @@ function paint(){
  }}
 paint();addEventListener('resize',paint);
 const stage=document.querySelector('main'),game=document.querySelector('#unity-canvas'),loadBox=document.querySelector('#loading'),full=document.querySelector('#full');
+const lang=new URLSearchParams(location.search).get('lang');
+const back=document.querySelector('header a');
+if(lang==='id'||lang==='en')back.href='../?lang='+lang+'#Project';
+if(lang==='en'){
+ document.documentElement.lang='en';
+ back.title='Portfolio';
+ back.setAttribute('aria-label','Back to portfolio');
+ full.title='Fullscreen';
+ full.setAttribute('aria-label',full.title);
+ loadBox.querySelector('span').textContent='Loading game…';
+ document.querySelector('footer').textContent='Tap, click or press space to fly';
+}
 if(!document.fullscreenEnabled)full.style.visibility='hidden';
 full.onclick=async()=>{if(document.fullscreenElement)await document.exitFullscreen();else await stage.requestFullscreen();game.focus()};
 game.addEventListener('pointerup',e=>{
  const r=game.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
  if(x>.33 && x<.67 && y>.5 && y<.62)document.querySelector('#intro')?.remove();
 });
-function fail(e){console.error(e);loadBox.innerHTML='<span>Game gagal dimuat. Gunakan browser dengan WebGL 2.</span><a href="./">Coba&nbsp;lagi</a>'}
+function fail(e){console.error(e);loadBox.innerHTML=lang==='en'?'<span>Could not load the game. Use a browser with WebGL 2.</span><a href="?lang=en">Retry</a>':'<span>Game gagal dimuat. Gunakan browser dengan WebGL 2.</span><a href="./">Coba&nbsp;lagi</a>'}
 </script>
 <script src="Build/WebGame.loader.js" onerror="fail(event)"></script>
 <script>

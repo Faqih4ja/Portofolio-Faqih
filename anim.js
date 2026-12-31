@@ -1,4 +1,8 @@
-﻿gsap.registerPlugin(ScrollTrigger);
+﻿if (!window.gsap || !window.ScrollTrigger) {
+  document.body.classList.remove('loading');
+  document.getElementById('loader')?.remove();
+} else {
+gsap.registerPlugin(ScrollTrigger);
 
 /* ---------- 1. Loading screen ---------- */
 const messages = document.documentElement.lang === "id" ? ["Sedang memuat...", "Sebentar, ya...", "Hampir selesai...", "Menyiapkan karya...", "Menyusun piksel..."] : ["Working on it...", "Be patient...", "Almost there...", "Don't quit bro", "Loading pixels...", "Brewing coffee...", "Hold on tight..."];
@@ -204,3 +208,5 @@ lbImg.addEventListener("pointermove", e => {
 });
 const endPtr = e => { pts.delete(e.pointerId); pinch = null; last = null; if (!pts.size) lbImg.classList.remove("dragging"); };
 lbImg.addEventListener("pointerup", endPtr); lbImg.addEventListener("pointercancel", endPtr);
+
+}

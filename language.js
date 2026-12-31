@@ -29,15 +29,20 @@
   bind(skills[2], 'Desain Grafis', 'Graphic Design');
   bind(skills[3], 'Penyuntingan Video', 'Video Editing');
   bind(one('#Project h2'), 'Portofolio', 'Portfolio');
-  if (one('.coin-project')) {
-    const game = one('.coin-project a');
+  document.querySelectorAll('.game-project a').forEach(game => {
     const gameURL = new URL(game.href);
     translations.push(lang => {
       gameURL.searchParams.set('lang', lang);
       game.href = gameURL.href;
     });
+  });
+  if (one('.coin-project')) {
     bind(one('.coin-project p'), null, 'Flip a virtual coin and see how many times the same side lands face up in a row.');
     bind(one('.coin-project a span'), null, 'Try it now');
+  }
+  if (one('.astronaut-project')) {
+    bind(one('.astronaut-project p'), null, 'Dodge meteors and beat your high score in this 2D game I built with Unity.');
+    bind(one('.astronaut-project a span'), null, 'Play now');
   }
   const projects = [
     ['Menggambar', 'Drawing', 'Drawing helps me develop the creativity I use in my tech projects. Here is one of my drawings.'],
